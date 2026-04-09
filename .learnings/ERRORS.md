@@ -32,3 +32,35 @@ Install `yahoo-finance2` globally so the documented `yahoo-finance` bin is prese
 - Related Files: ~/.openclaw/workspace/skills/yfinance-cli/SKILL.md, /opt/homebrew/lib/node_modules/openclaw/skills/yfinance-cli/SKILL.md
 
 ---
+## [ERR-20260409-002] gog-drive-auth-hang
+
+**Logged**: 2026-04-09T12:52:30+02:00
+**Priority**: medium
+**Status**: pending
+**Area**: config
+
+### Summary
+`gog` Drive and auth commands hang instead of returning account or search results.
+
+### Error
+```
+gog drive search Eurolatina -a d4nielbauer@gmail.com --plain --no-input --verbose
+# only prints:
+time=2026-04-09T12:50:11.461+02:00 level=DEBUG msg="creating client options with custom scopes" serviceLabel=drive email=d4nielbauer@gmail.com
+# then stalls until timeout / SIGTERM
+```
+
+### Context
+- `gog drive search`, `gog auth list`, and `gog auth status` all stalled
+- `gog --version` worked normally
+- This suggests an auth/keyring/token refresh issue rather than missing binary
+
+### Suggested Fix
+Inspect gog token storage/keyring integration for `d4nielbauer@gmail.com`, or re-authenticate Drive access for the account.
+
+### Metadata
+- Reproducible: yes
+- Related Files: /opt/homebrew/lib/node_modules/openclaw/skills/gog/SKILL.md, TOOLS.md
+- See Also: ERR-20260409-001
+
+---
