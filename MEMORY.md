@@ -45,6 +45,7 @@ SAP, BAS.DE (BASF), IAU, XOM, JPM, MSFT, GOOGL, VOO, SPY, COST, AAPL
 - Credenciais e URL em TOOLS.md
 - Acessar via agent-browser
 - Confirmar antes de ações destrutivas
+- Rotina ativa: fechar todas as persianas 30 minutos após o pôr do sol em Mannheim usando o perfil `Beschattung ab`
 
 ## Lições Aprendidas
 
