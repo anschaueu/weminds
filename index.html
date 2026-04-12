@@ -1,165 +1,592 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>weminds | The Invisible Agency</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>weminds | Infrastructure for Autonomous Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-        .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        :root {
+            --white: #ffffff;
+            --off-white: #fbfbfb;
+            --space-grey-light: #f5f5f7;
+            --space-grey-med: #86868b;
+            --space-grey-dark: #1d1d1f;
+            --accent: #0066cc; /* Premium Apple-esque Blue */
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .tech-gradient {
-            background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%);
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
         }
-        .fade-in {
-            animation: fadeIn 0.8s ease-out forwards;
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--white);
+            color: var(--space-grey-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
         }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5% 0 5%;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--space-grey-dark);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--space-grey-med);
+            font-size: 0.9rem;
+            margin-left: 32px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--space-grey-dark);
+        }
+
+        .hero {
+            padding: 160px 5% 100px;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--space-grey-light);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--space-grey-med);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            color: var(--space-grey-dark);
+        }
+
+        .hero h1 span {
+            color: var(--space-grey-med);
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--space-grey-med);
+            max-width: 650px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--space-grey-dark);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--space-grey-light);
+            color: var(--space-grey-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #ebebeb;
+        }
+
+        .workflow-section {
+            background: var(--off-white);
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--space-grey-med);
+            font-size: 1.1rem;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .workflow-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .workflow-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .workflow-card p {
+            color: var(--space-grey-med);
+            font-weight: 300;
+        }
+
+        .case-study {
+            padding: 100px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .case-study-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: var(--space-grey-dark);
+            color: var(--white);
+            padding: 60px;
+            border-radius: 32px;
+        }
+
+        .case-study-content {
+            flex: 1;
+        }
+
+        .case-study-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 24px;
+        }
+
+        .case-study-content p {
+            font-size: 1.1rem;
+            color: #a1a1a6;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .stat-item .value {
+            font-size: 2rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: #a1a1a6;
+        }
+
+        .hub-section {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .hub-members {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
         .memoji-circle {
-            width: 80px; height: 80px;
-            background: #E2E8F0;
+            width: 120px;
+            height: 120px;
+            background: var(--space-grey-light);
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 40px;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .memoji-circle:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .member-name {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .member-role {
+            font-size: 0.8rem;
+            color: var(--space-grey-med);
+        }
+
+        .pricing {
+            padding: 100px 5%;
+            background: var(--off-white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .price-card {
+            background: var(--white);
+            padding: 48px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--space-grey-dark);
+            position: relative;
+        }
+
+        .featured-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--space-grey-dark);
+            color: var(--white);
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 100px;
+            text-transform: uppercase;
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .price-value {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .price-value span {
+            font-size: 1rem;
+            color: var(--space-grey-med);
+            font-weight: 400;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .price-features li {
+            margin-bottom: 12px;
+            color: var(--space-grey-med);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .contact-section {
+            padding: 100px 5%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: grid;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--space-grey-dark);
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 12px 16px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+        }
+
+        footer {
+            padding: 60px 5%;
+            text-align: center;
+            color: var(--space-grey-med);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .case-study-container { flex-direction: column; padding: 40px 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hub-members { flex-direction: column; gap: 30px; }
         }
     </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- Nav -->
-    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
-        <div class="text-xl font-extrabold tracking-tighter uppercase">weminds<span class="text-indigo-600">.</span></div>
-        <a href="#contact" class="glass px-5 py-2 rounded-full text-sm font-semibold hover:bg-white transition-all">Get Access</a>
+    <nav>
+        <a href="#" class="nav-logo">weminds</a>
+        <div class="nav-links">
+            <a href="#workflows">Workflows</a>
+            <a href="#hub">The Hub</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact" class="btn btn-secondary" style="padding: 8px 20px; margin-left: 20px;">Onboard</a>
+        </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 px-6 overflow-hidden">
-        <div class="max-w-5xl mx-auto text-center fade-in">
-            <span class="px-4 py-1 rounded-full text-xs font-bold tracking-widest text-indigo-600 bg-indigo-50 uppercase mb-6 inline-block">v3.0 Evolution</span>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-6">
-                The <span class="text-transparent bg-clip-text tech-gradient">Invisible Agency.</span>
-            </h1>
-            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Zero friction. Zero portals. Zero apps. <br>
-                High-end growth strategy and execution delivered exclusively via <span class="font-semibold text-slate-900">Telegram & WhatsApp.</span>
-            </p>
-            <div class="flex flex-col md:flex-row justify-center gap-4">
-                <a href="#contact" class="tech-gradient text-white px-8 py-4 rounded-2xl font-bold text-lg hover:opacity-90 transition-all shadow-lg shadow-indigo-200">
-                    Recover Your Hours →
-                </a>
-            </div>
-        </div>
-        <!-- Background Decor -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 -z-10 w-full h-full opacity-30 pointer-events-none">
-            <div class="absolute top-20 left-10 w-64 h-64 bg-indigo-200 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-200 rounded-full blur-3xl"></div>
+    <section class="hero">
+        <div class="hero-badge">Now introducing Autonomous Operations</div>
+        <h1>Build your <span>digital workforce</span><br>not just a chatbot.</h1>
+        <p>weminds deploys agentic workflows that act as digital employees—running your business processes autonomously while you focus on strategy.</p>
+        <div class="cta-group">
+            <a href="#contact" class="btn btn-primary">Recover Your Hours →</a>
+            <a href="#workflows" class="btn btn-secondary">Explore Workflows</a>
         </div>
     </section>
 
-    <!-- The Hub Section -->
-    <section class="py-20 px-6 bg-slate-50">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">The Hub</h2>
-                <p class="text-slate-600">Single point of contact. Specialist execution.</p>
+    <section id="workflows" class="workflow-section">
+        <div class="section-header">
+            <h2>Beyond the Prompt</h2>
+            <p>Most businesses use AI to write emails. We use it to run operations.</p>
+        </div>
+        <div class="workflow-grid">
+            <div class="workflow-card">
+                <h3>Autonomous QA</h3>
+                <p>Digital employees that monitor your content, validate technical specs against source docs, and alert you of errors before they go live.</p>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Daniel: The Lead -->
-                <div class="glass p-8 rounded-3xl text-center flex flex-col items-center fade-in" style="animation-delay: 0.1s">
-                    <div class="memoji-circle mb-4">👨‍💻</div>
-                    <h3 class="text-xl font-bold">Daniel</h3>
-                    <p class="text-sm text-indigo-600 font-medium mb-4">Your Single Point of Contact</p>
-                    <p class="text-slate-500 text-sm leading-relaxed">
-                        The bridge between your vision and the specialists. Coordination, strategy, and delivery.
-                    </p>
-                </div>
-
-                <!-- Ana: SEO -->
-                <div class="glass p-8 rounded-3xl text-center flex flex-col items-center fade-in" style="animation-delay: 0.2s">
-                    <div class="memoji-circle mb-4">👩‍💻</div>
-                    <h3 class="text-xl font-bold">Ana</h3>
-                    <p class="text-sm text-indigo-600 font-medium mb-4">SEO & Organic Growth</p>
-                    <p class="text-slate-500 text-sm leading-relaxed">
-                        Turning search intent into revenue. High-end indexing and semantic authority.
-                    </p>
-                </div>
-
-                <!-- Henrique: Analytics -->
-                <div class="glass p-8 rounded-3xl text-center flex flex-col items-center fade-in" style="animation-delay: 0.3s">
-                    <div class="memoji-circle mb-4">👨‍🔬</div>
-                    <h3 class="text-xl font-bold">Henrique</h3>
-                    <p class="text-sm text-indigo-600 font-medium mb-4">Conversion Architecture</p>
-                    <p class="text-slate-500 text-sm leading-relaxed">
-                        Data-driven optimization. Turning traffic into tangible business growth.
-                    </p>
-                </div>
+            <div class="workflow-card">
+                <h3>Logistics Intelligence</h3>
+                <p>Real-time tracking and alerting systems that monitor global shipments and predict arrival windows without human intervention.</p>
+            </div>
+            <div class="workflow-card">
+                <h3>KPI Surveillance</h3>
+                <p>Agents that scrape competitors, monitor market shifts, and deliver a consolidated executive summary to your chat every morning.</p>
             </div>
         </div>
     </section>
 
-    <!-- Value Proposition -->
-    <section class="py-20 px-6">
-        <div class="max-w-4xl mx-auto glass p-8 md:p-16 rounded-[3rem] fade-in">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl font-bold mb-6 leading-tight">ROI focused on <br><span class="text-indigo-600">Hours Recovered.</span></h2>
-                    <ul class="space-y-4">
-                        <li class="flex items-center gap-3 text-slate-600">
-                            <span class="text-green-500 font-bold">✓</span> No onboarding calls
-                        </li>
-                        <li class="flex items-center gap-3 text-slate-600">
-                            <span class="text-green-500 font-bold">✓</span> No project management portals
-                        </li>
-                        <li class="flex items-center gap-3 text-slate-600">
-                            <span class="text-green-500 font-bold">✓</span> No AI jargon, just growth
-                        </li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-inner border border-slate-100">
-                    <div class="text-xs font-bold text-slate-400 uppercase mb-4">Traditional Agency</div>
-                    <div class="space-y-3">
-                        <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full bg-slate-400 w-[80%]"></div>
-                        </div>
-                        <div class="text-[10px] text-slate-500 italic">80% Administration / Management</div>
+    <section class="case-study">
+        <div class="case-study-container">
+            <div class="case-study-content">
+                <h2>The Result: <br>Tangible Business Growth.</h2>
+                <p>We replaced the manual overhead of a traditional agency with a streamlined agentic hub. No portals, no endless meetings, just execution.</p>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="value">15h/week</span>
+                        <span class="label">Hours Recovered for CEO</span>
                     </div>
-                    <div class="mt-8 text-xs font-bold text-indigo-400 uppercase mb-4">weminds Hub</div>
-                    <div class="space-y-3">
-                        <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full tech-gradient w-[95%]"></div>
-                        </div>
-                        <div class="text-[10px] text-indigo-600 font-semibold italic">95% Execution / Results</div>
+                    <div class="stat-item">
+                        <span class="value">0</span>
+                        <span class="label">Onboarding Calls</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer/Contact -->
-    <footer id="contact" class="py-20 px-6 text-center">
-        <div class="max-w-2xl mx-auto fade-in">
-            <h2 class="text-4xl font-bold mb-6">Ready to go invisible?</h2>
-            <p class="text-slate-600 mb-10">Only taking 2 new partners this quarter to maintain the high-end delivery standard.</p>
-            <a href="https://t.me/anschau" class="inline-flex items-center gap-3 tech-gradient text-white px-10 py-5 rounded-full font-bold text-xl hover:scale-105 transition-transform shadow-xl shadow-indigo-200">
-                <span>Message Daniel on Telegram</span>
-            </a>
-            <div class="mt-20 text-slate-400 text-xs">
-                &copy; 2026 weminds. Tech-Chic Delivery.
+    <section id="hub" class="hub-section">
+        <div class="section-header">
+            <h2>The Hub</h2>
+            <p>Single point of contact. Specialist execution.</p>
+        </div>
+        <div class="hub-members">
+            <div class="member">
+                <div class="memoji-circle">👨‍💻</div>
+                <span class="member-name">Daniel</span>
+                <span class="member-role">The Orchestrator</span>
+            </div>
+            <div class="member">
+                <div class="memoji-circle">👩‍💻</div>
+                <span class="member-name">Ana</span>
+                <span class="member-role">SEO & Organic Growth</span>
+            </div>
+            <div class="member">
+                <div class="memoji-circle">👨‍🔬</div>
+                <span class="member-name">Henrique</span>
+                <span class="member-role">Conversion Architecture</span>
             </div>
         </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="section-header">
+            <h2>Scalable Infrastructure</h2>
+            <p>Choose the level of autonomy your business needs.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Core</h3>
+                <div class="price-value">€1,500<span>/mo</span></div>
+                <ul class="price-features">
+                    <li>1 Core Autonomous Workflow</li>
+                    <li>The Hub Coordination</li>
+                    <li>Basic KPI Monitoring</li>
+                    <li>Telegram/WhatsApp Delivery</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">Get Started</a>
+            </div>
+            <div class="price-card featured">
+                <div class="featured-tag">Recommended</div>
+                <h3>Growth</h3>
+                <div class="price-value">€3,500<span>/mo</span></div>
+                <ul class="price-features">
+                    <li>3 Advanced Agentic Workflows</li>
+                    <li>Full Hub Access (Ana & Henrique)</li>
+                    <li>Priority Technical QA</li>
+                    <li>Monthly Strategy Sync</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Scale Now</a>
+            </div>
+            <div class="price-card">
+                <h3>Enterprise</h3>
+                <div class="price-value">Custom</div>
+                <ul class="price-features">
+                    <li>Unlimited Custom Workflows</li>
+                    <li>Dedicated Infrastructure</td>
+                    <li>Full-Scale Digital Workforce</li>
+                    <li>Direct Strategic Consulting</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <h2>Start Onboarding</h2>
+            <p>We only accept 2 new partners per quarter to ensure high-end delivery.</p>
+        </div>
+        <form class="contact-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Business Email</label>
+                <input type="email" placeholder="john@company.com">
+            </div>
+            <div class="form-group">
+                <label>Current Monthly Revenue</label>
+                <input type="text" placeholder="e.g. €50k - €100k">
+            </div>
+            <div class="form-group">
+                <label>Biggest Operational Bottleneck</label>
+                <textarea rows="4" placeholder="Tell us what you would do if you had 15 extra hours a week..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="cursor:pointer">Request Access</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2026 weminds. Infrastructure for Autonomous Operations.
     </footer>
 
 </body>
