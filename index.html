@@ -6,7 +6,7 @@
     <title>weminds | Infrastructure for Autonomous Operations</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --white: #ffffff;
@@ -38,6 +38,7 @@
             letter-spacing: -0.02em;
         }
 
+        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -72,6 +73,7 @@
             color: var(--space-grey-dark);
         }
 
+        /* Hero Section */
         .hero {
             padding: 160px 5% 100px;
             text-align: center;
@@ -145,6 +147,7 @@
             background: #ebebeb;
         }
 
+        /* The Shift: Agentic Workflows Section */
         .workflow-section {
             background: var(--off-white);
             padding: 100px 5%;
@@ -196,6 +199,7 @@
             font-weight: 300;
         }
 
+        /* Case Study Section */
         .case-study {
             padding: 100px 5%;
             max-width: 1100px;
@@ -245,6 +249,7 @@
             color: #a1a1a6;
         }
 
+        /* Hub 2.0 Section */
         .hub-section {
             padding: 100px 5%;
             text-align: center;
@@ -294,6 +299,7 @@
             color: var(--space-grey-med);
         }
 
+        /* Pricing Section */
         .pricing {
             padding: 100px 5%;
             background: var(--off-white);
@@ -372,6 +378,7 @@
             font-weight: 600;
         }
 
+        /* Contact Form */
         .contact-section {
             padding: 100px 5%;
             max-width: 800px;
@@ -430,136 +437,151 @@
         }
     </style>
 </head>
-<body>
+<body class="antialiased">
 
+    <!-- Navigation -->
     <nav>
-        <a href="#" class="nav-logo">weminds</a>
+        <a href="#" class="nav-logo">weminds<span class="text-gray-400">.</span></a>
         <div class="nav-links">
-            <a href="#workflows">Workflows</a>
-            <a href="#hub">The Hub</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#contact" class="btn btn-secondary" style="padding: 8px 20px; margin-left: 20px;">Onboard</a>
+            <a href="#outcomes">Outcomes</a>
+            <a href="#case-study">Case Study</a>
+            <a href="#pricing">Investment</a>
         </div>
+        <a href="#onboarding" class="btn btn-primary px-5 py-2 rounded-full text-xs font-semibold">Apply for Access</a>
     </nav>
 
+    <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-badge">Now introducing Autonomous Operations</div>
-        <h1>Build your <span>digital workforce</span><br>not just a chatbot.</h1>
-        <p>weminds deploys agentic workflows that act as digital employees—running your business processes autonomously while you focus on strategy.</p>
+        <div class="hero-badge">v3.1 Operation Infrastructure</div>
+        <h1 class="hero-text">Stop managing <br><span>your business.</span><br>Start governing it.</h1>
+        <p>We deploy high-fidelity autonomous infrastructure that absorbs operational friction, allowing CEOs to exit the day-to-day loop and return to strategic vision.</p>
         <div class="cta-group">
-            <a href="#contact" class="btn btn-primary">Recover Your Hours →</a>
-            <a href="#workflows" class="btn btn-secondary">Explore Workflows</a>
+            <a href="#onboarding" class="btn btn-primary px-8 py-4 rounded-full text-sm font-medium">Deploy Infrastructure</a>
+            <a href="#outcomes" class="btn btn-secondary px-8 py-4 rounded-full text-sm font-medium">View Outcomes</a>
         </div>
     </section>
 
-    <section id="workflows" class="workflow-section">
+    <!-- Outcomes Section -->
+    <section id="outcomes" class="workflow-section">
         <div class="section-header">
-            <h2>Beyond the Prompt</h2>
-            <p>Most businesses use AI to write emails. We use it to run operations.</p>
+            <h2>Business Outcomes</h2>
+            <p>We don't implement tools. We engineer systemic capacities that generate measurable freedom.</p>
         </div>
+        
         <div class="workflow-grid">
             <div class="workflow-card">
-                <h3>Autonomous QA</h3>
-                <p>Digital employees that monitor your content, validate technical specs against source docs, and alert you of errors before they go live.</p>
+                <div class="text-2xl mb-4">📈</div>
+                <h3>Autonomous Organic Growth Engine</h3>
+                <p>Full-cycle market authority generation. From keyword conquest to conversion, without a single manual content brief.</p>
+                <div class="mt-6 text-xs font-bold text-black uppercase tracking-tight">Outcome: Market Dominance without Manual Effort</div>
             </div>
+
             <div class="workflow-card">
-                <h3>Logistics Intelligence</h3>
-                <p>Real-time tracking and alerting systems that monitor global shipments and predict arrival windows without human intervention.</p>
+                <div class="text-2xl mb-4">🌐</div>
+                <h3>Supply Chain Surveillance</h3>
+                <p>Zero-latency oversight of global assets. Predictive bottleneck detection that solves problems before they reach your desk.</p>
+                <div class="mt-6 text-xs font-bold text-black uppercase tracking-tight">Outcome: Zero-Latency Oversight</div>
             </div>
+
             <div class="workflow-card">
-                <h3>KPI Surveillance</h3>
-                <p>Agents that scrape competitors, monitor market shifts, and deliver a consolidated executive summary to your chat every morning.</p>
+                <div class="text-2xl mb-4">⚡</div>
+                <h3>Executive Intelligence Layer</h3>
+                <p>A cognitive buffer that filters noise, synthesizes critical data, and prepares decision-matrices for the CEO.</p>
+                <div class="mt-6 text-xs font-bold text-black uppercase tracking-tight">Outcome: 100% Signal, 0% Noise</div>
             </div>
         </div>
     </section>
 
-    <section class="case-study">
+    <!-- Case Study Section -->
+    <section id="case-study" class="case-study">
         <div class="case-study-container">
             <div class="case-study-content">
-                <h2>The Result: <br>Tangible Business Growth.</h2>
-                <p>We replaced the manual overhead of a traditional agency with a streamlined agentic hub. No portals, no endless meetings, just execution.</p>
-                <div class="stat-grid">
-                    <div class="stat-item">
-                        <span class="value">15h/week</span>
-                        <span class="label">Hours Recovered for CEO</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="value">0</span>
-                        <span class="label">Onboarding Calls</span>
-                    </div>
+                <div class="text-sm font-bold text-gray-400 uppercase mb-2">Field Report 01</div>
+                <h2>How weminds recovered 15h/week for a CEO</h2>
+                <p>By deploying a tripartite autonomous layer across Lead Gen, Client Reporting, and Internal Ops, we removed the CEO from 80% of recurring approvals.</p>
+                <div class="flex items-center gap-4 text-sm font-semibold">
+                    <span class="text-white">Result:</span>
+                    <span class="text-gray-400">Reduction in operational noise by 65% within 30 days.</span>
                 </div>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-inner text-center min-w-[200px]">
+                <div class="text-6xl font-bold text-black mb-2">15h</div>
+                <div class="text-gray-400 text-sm uppercase tracking-widest">Recovered Weekly</div>
             </div>
         </div>
     </section>
 
-    <section id="hub" class="hub-section">
+    <!-- The Concierge Hub -->
+    <section class="hub-section">
         <div class="section-header">
-            <h2>The Hub</h2>
+            <h2>The Concierge Hub</h2>
             <p>Single point of contact. Specialist execution.</p>
         </div>
         <div class="hub-members">
             <div class="member">
                 <div class="memoji-circle">👨‍💻</div>
                 <span class="member-name">Daniel</span>
-                <span class="member-role">The Orchestrator</span>
+                <span class="member-role">Architecture</span>
             </div>
             <div class="member">
-                <div class="memoji-circle">👩‍💻</div>
+                <div class="memoji-circle">👩‍💼</div>
                 <span class="member-name">Ana</span>
-                <span class="member-role">SEO & Organic Growth</span>
+                <span class="member-role">Operations</span>
             </div>
             <div class="member">
-                <div class="memoji-circle">👨‍🔬</div>
+                <div class="memoji-circle">👨‍💼</div>
                 <span class="member-name">Henrique</span>
-                <span class="member-role">Conversion Architecture</span>
+                <span class="member-role">Strategy</span>
             </div>
         </div>
     </section>
 
+    <!-- Pricing Section -->
     <section id="pricing" class="pricing">
         <div class="section-header">
-            <h2>Scalable Infrastructure</h2>
-            <p>Choose the level of autonomy your business needs.</p>
+            <h2>Investment Tiers</h2>
+            <p>Scalable infrastructure designed for high-growth operational needs.</p>
         </div>
         <div class="pricing-grid">
             <div class="price-card">
                 <h3>Core</h3>
-                <div class="price-value">€1,500<span>/mo</span></div>
+                <div class="price-value">$2.5k<span class="text-sm text-gray-400 font-normal">/mo</span></div>
                 <ul class="price-features">
-                    <li>1 Core Autonomous Workflow</li>
+                    <li>Single outcome deployment</li>
                     <li>The Hub Coordination</li>
                     <li>Basic KPI Monitoring</li>
                     <li>Telegram/WhatsApp Delivery</li>
                 </ul>
-                <a href="#contact" class="btn btn-secondary">Get Started</a>
+                <a href="#onboarding" class="btn btn-secondary text-center">Get Started</a>
             </div>
             <div class="price-card featured">
                 <div class="featured-tag">Recommended</div>
                 <h3>Growth</h3>
-                <div class="price-value">€3,500<span>/mo</span></div>
+                <div class="price-value">$3.5k<span class="text-sm text-gray-400 font-normal">/mo</span></div>
                 <ul class="price-features">
                     <li>3 Advanced Agentic Workflows</li>
                     <li>Full Hub Access (Ana & Henrique)</li>
                     <li>Priority Technical QA</li>
                     <li>Monthly Strategy Sync</li>
                 </ul>
-                <a href="#contact" class="btn btn-primary">Scale Now</a>
+                <a href="#onboarding" class="btn btn-primary text-center">Scale Now</a>
             </div>
             <div class="price-card">
                 <h3>Enterprise</h3>
                 <div class="price-value">Custom</div>
                 <ul class="price-features">
                     <li>Unlimited Custom Workflows</li>
-                    <li>Dedicated Infrastructure</td>
+                    <li>Dedicated Infrastructure</li>
                     <li>Full-Scale Digital Workforce</li>
                     <li>Direct Strategic Consulting</li>
                 </ul>
-                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                <a href="#onboarding" class="btn btn-secondary text-center">Contact Us</a>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="contact-section">
+    <!-- Onboarding Section -->
+    <section id="onboarding" class="contact-section">
         <div class="section-header">
             <h2>Start Onboarding</h2>
             <p>We only accept 2 new partners per quarter to ensure high-end delivery.</p>
