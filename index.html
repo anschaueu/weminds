@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weminds | The Invisible Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .tech-gradient {
+            background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .memoji-circle {
+            width: 80px; height: 80px;
+            background: #E2E8F0;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-extrabold tracking-tighter uppercase">weminds<span class="text-indigo-600">.</span></div>
+        <a href="#contact" class="glass px-5 py-2 rounded-full text-sm font-semibold hover:bg-white transition-all">Get Access</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center fade-in">
+            <span class="px-4 py-1 rounded-full text-xs font-bold tracking-widest text-indigo-600 bg-indigo-50 uppercase mb-6 inline-block">v3.0 Evolution</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-6">
+                The <span class="text-transparent bg-clip-text tech-gradient">Invisible Agency.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Zero friction. Zero portals. Zero apps. <br>
+                High-end growth strategy and execution delivered exclusively via <span class="font-semibold text-slate-900">Telegram & WhatsApp.</span>
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#contact" class="tech-gradient text-white px-8 py-4 rounded-2xl font-bold text-lg hover:opacity-90 transition-all shadow-lg shadow-indigo-200">
+                    Recover Your Hours →
+                </a>
+            </div>
+        </div>
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -z-10 w-full h-full opacity-30 pointer-events-none">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-indigo-200 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-200 rounded-full blur-3xl"></div>
+        </div>
+    </section>
+
+    <!-- The Hub Section -->
+    <section class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">The Hub</h2>
+                <p class="text-slate-600">Single point of contact. Specialist execution.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Daniel: The Lead -->
+                <div class="glass p-8 rounded-3xl text-center flex flex-col items-center fade-in" style="animation-delay: 0.1s">
+                    <div class="memoji-circle mb-4">👨‍💻</div>
+                    <h3 class="text-xl font-bold">Daniel</h3>
+                    <p class="text-sm text-indigo-600 font-medium mb-4">Your Single Point of Contact</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        The bridge between your vision and the specialists. Coordination, strategy, and delivery.
+                    </p>
+                </div>
+
+                <!-- Ana: SEO -->
+                <div class="glass p-8 rounded-3xl text-center flex flex-col items-center fade-in" style="animation-delay: 0.2s">
+                    <div class="memoji-circle mb-4">👩‍💻</div>
+                    <h3 class="text-xl font-bold">Ana</h3>
+                    <p class="text-sm text-indigo-600 font-medium mb-4">SEO & Organic Growth</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Turning search intent into revenue. High-end indexing and semantic authority.
+                    </p>
+                </div>
+
+                <!-- Henrique: Analytics -->
+                <div class="glass p-8 rounded-3xl text-center flex flex-col items-center fade-in" style="animation-delay: 0.3s">
+                    <div class="memoji-circle mb-4">👨‍🔬</div>
+                    <h3 class="text-xl font-bold">Henrique</h3>
+                    <p class="text-sm text-indigo-600 font-medium mb-4">Conversion Architecture</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Data-driven optimization. Turning traffic into tangible business growth.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-16 rounded-[3rem] fade-in">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 leading-tight">ROI focused on <br><span class="text-indigo-600">Hours Recovered.</span></h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <span class="text-green-500 font-bold">✓</span> No onboarding calls
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <span class="text-green-500 font-bold">✓</span> No project management portals
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600">
+                            <span class="text-green-500 font-bold">✓</span> No AI jargon, just growth
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-inner border border-slate-100">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-4">Traditional Agency</div>
+                    <div class="space-y-3">
+                        <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-slate-400 w-[80%]"></div>
+                        </div>
+                        <div class="text-[10px] text-slate-500 italic">80% Administration / Management</div>
+                    </div>
+                    <div class="mt-8 text-xs font-bold text-indigo-400 uppercase mb-4">weminds Hub</div>
+                    <div class="space-y-3">
+                        <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full tech-gradient w-[95%]"></div>
+                        </div>
+                        <div class="text-[10px] text-indigo-600 font-semibold italic">95% Execution / Results</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer/Contact -->
+    <footer id="contact" class="py-20 px-6 text-center">
+        <div class="max-w-2xl mx-auto fade-in">
+            <h2 class="text-4xl font-bold mb-6">Ready to go invisible?</h2>
+            <p class="text-slate-600 mb-10">Only taking 2 new partners this quarter to maintain the high-end delivery standard.</p>
+            <a href="https://t.me/anschau" class="inline-flex items-center gap-3 tech-gradient text-white px-10 py-5 rounded-full font-bold text-xl hover:scale-105 transition-transform shadow-xl shadow-indigo-200">
+                <span>Message Daniel on Telegram</span>
+            </a>
+            <div class="mt-20 text-slate-400 text-xs">
+                &copy; 2026 weminds. Tech-Chic Delivery.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
