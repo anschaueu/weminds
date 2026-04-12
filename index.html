@@ -1,614 +1,244 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>weminds | Infrastructure for Autonomous Operations</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --white: #ffffff;
-            --off-white: #fbfbfb;
-            --space-grey-light: #f5f5f7;
-            --space-grey-med: #86868b;
-            --space-grey-dark: #1d1d1f;
-            --accent: #0066cc; /* Premium Apple-esque Blue */
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-font-smoothing: antialiased;
-        }
-
+<<htmlhtml lang="en">
+<<headhead>
+    <<metameta charset="UTF-8">
+    <<metameta name="viewport" content="width=device-width, initial-scale=1.0">
+    <<titletitle>weminds | Irreplaceable Business Growth</title>
+    <<scriptscript src="https://cdn.tailwindcss.com"></script>
+    <<linklink rel="preconnect" href="https://fonts.googleapis.com">
+    <<linklink rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <<linklink href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <<stylestyle>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--white);
-            color: var(--space-grey-dark);
-            line-height: 1.5;
-            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1D1D1F;
+            scroll-behavior: smooth;
         }
-
-        h1, h2, h3, .nav-logo {
-            font-family: 'Outfit', sans-serif;
-            letter-spacing: -0.02em;
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(209, 209, 215, 0.3);
         }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.8);
+        .premium-blue-gradient {
+            background: linear-gradient(135deg, #007AFF 0%, #0051AF 100%);
+        }
+        .text-space-grey {
+            color: #86868B;
+        }
+        .bg-space-grey {
+            background-color: #F5F5F7;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, #F5F5F7 0%, #FFFFFF 100%);
+        }
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .nav-blur {
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 5% 0 5%;
-            height: 64px;
-        }
-
-        .nav-logo {
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: var(--space-grey-dark);
-            text-decoration: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--space-grey-med);
-            font-size: 0.9rem;
-            margin-left: 32px;
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--space-grey-dark);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 160px 5% 100px;
-            text-align: center;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            background: var(--space-grey-light);
-            border-radius: 100px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--space-grey-med);
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            font-weight: 600;
-            line-height: 1.1;
-            margin-bottom: 32px;
-            color: var(--space-grey-dark);
-        }
-
-        .hero h1 span {
-            color: var(--space-grey-med);
-            font-weight: 300;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--space-grey-med);
-            max-width: 650px;
-            margin: 0 auto 48px;
-            font-weight: 300;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 14px 28px;
-            border-radius: 100px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: var(--transition);
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: var(--space-grey-dark);
-            color: var(--white);
-        }
-
-        .btn-primary:hover {
-            background: #333;
-            transform: scale(1.02);
-        }
-
-        .btn-secondary {
-            background: var(--space-grey-light);
-            color: var(--space-grey-dark);
-        }
-
-        .btn-secondary:hover {
-            background: #ebebeb;
-        }
-
-        /* The Shift: Agentic Workflows Section */
-        .workflow-section {
-            background: var(--off-white);
-            padding: 100px 5%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 80px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-
-        .section-header p {
-            color: var(--space-grey-med);
-            font-size: 1.1rem;
-        }
-
-        .workflow-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .workflow-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 24px;
-            border: 1px solid rgba(0,0,0,0.03);
-            transition: var(--transition);
-        }
-
-        .workflow-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
-        }
-
-        .workflow-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 16px;
-        }
-
-        .workflow-card p {
-            color: var(--space-grey-med);
-            font-weight: 300;
-        }
-
-        /* Case Study Section */
-        .case-study {
-            padding: 100px 5%;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .case-study-container {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-            background: var(--space-grey-dark);
-            color: var(--white);
-            padding: 60px;
-            border-radius: 32px;
-        }
-
-        .case-study-content {
-            flex: 1;
-        }
-
-        .case-study-content h2 {
-            font-size: 2.2rem;
-            margin-bottom: 24px;
-        }
-
-        .case-study-content p {
-            font-size: 1.1rem;
-            color: #a1a1a6;
-            margin-bottom: 32px;
-            line-height: 1.6;
-        }
-
-        .stat-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        .stat-item .value {
-            font-size: 2rem;
-            font-weight: 600;
-            display: block;
-        }
-
-        .stat-item .label {
-            font-size: 0.9rem;
-            color: #a1a1a6;
-        }
-
-        /* Hub 2.0 Section */
-        .hub-section {
-            padding: 100px 5%;
-            text-align: center;
-        }
-
-        .hub-members {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .member {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .memoji-circle {
-            width: 120px;
-            height: 120px;
-            background: var(--space-grey-light);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            transition: var(--transition);
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-
-        .memoji-circle:hover {
-            border-color: var(--accent);
-            transform: scale(1.05);
-        }
-
-        .member-name {
-            font-weight: 500;
-            font-size: 1rem;
-        }
-
-        .member-role {
-            font-size: 0.8rem;
-            color: var(--space-grey-med);
-        }
-
-        /* Pricing Section */
-        .pricing {
-            padding: 100px 5%;
-            background: var(--off-white);
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            max-width: 1200px;
-            margin: 60px auto 0;
-        }
-
-        .price-card {
-            background: var(--white);
-            padding: 48px;
-            border-radius: 24px;
-            border: 1px solid rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .price-card.featured {
-            border: 2px solid var(--space-grey-dark);
-            position: relative;
-        }
-
-        .featured-tag {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--space-grey-dark);
-            color: var(--white);
-            font-size: 0.7rem;
-            padding: 4px 12px;
-            border-radius: 100px;
-            text-transform: uppercase;
-        }
-
-        .price-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-        }
-
-        .price-value {
-            font-size: 3rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        .price-value span {
-            font-size: 1rem;
-            color: var(--space-grey-med);
-            font-weight: 400;
-        }
-
-        .price-features {
-            list-style: none;
-            margin-bottom: 40px;
-            flex-grow: 1;
-        }
-
-        .price-features li {
-            margin-bottom: 12px;
-            color: var(--space-grey-med);
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .price-features li::before {
-            content: '✓';
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        /* Contact Form */
-        .contact-section {
-            padding: 100px 5%;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .contact-form {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 24px;
-            border: 1px solid rgba(0,0,0,0.05);
-            display: grid;
-            gap: 24px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-group label {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--space-grey-dark);
-        }
-
-        .form-group input, .form-group textarea {
-            padding: 12px 16px;
-            border: 1px solid rgba(0,0,0,0.1);
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
-        }
-
-        footer {
-            padding: 60px 5%;
-            text-align: center;
-            color: var(--space-grey-med);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(0,0,0,0.05);
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .case-study-container { flex-direction: column; padding: 40px 20px; }
-            .hero h1 { font-size: 2.5rem; }
-            .hub-members { flex-direction: column; gap: 30px; }
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.8);
         }
     </style>
 </head>
-<body class="antialiased">
+<<bodybody class="antialiased">
 
     <!-- Navigation -->
-    <nav>
-        <a href="#" class="nav-logo">weminds<span class="text-gray-400">.</span></a>
-        <div class="nav-links">
-            <a href="#outcomes">Outcomes</a>
-            <a href="#case-study">Case Study</a>
-            <a href="#pricing">Investment</a>
+    <<navnav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-100">
+        <<divdiv class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <<divdiv class="text-xl font-bold tracking-tight text-black">weminds</div>
+            <<divdiv class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <<aa href="#growth" class="hover:text-blue-600 transition-colors">Growth Engine</a>
+                <<aa href="#authority" class="hover:text-blue-600 transition-colors">Authority Engine</a>
+                <<aa href="#efficiency" class="hover:text-blue-600 transition-colors">Efficiency Engine</a>
+            </div>
+            <<aa href="#contact" class="bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-all">
+                Secure a Partnership
+            </a>
         </div>
-        <a href="#onboarding" class="btn btn-primary px-5 py-2 rounded-full text-xs font-semibold">Apply for Access</a>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-badge">v3.1 Operation Infrastructure</div>
-        <h1 class="hero-text">Stop managing <br><span>your business.</span><br>Start governing it.</h1>
-        <p>We deploy high-fidelity autonomous infrastructure that absorbs operational friction, allowing CEOs to exit the day-to-day loop and return to strategic vision.</p>
-        <div class="cta-group">
-            <a href="#onboarding" class="btn btn-primary px-8 py-4 rounded-full text-sm font-medium">Deploy Infrastructure</a>
-            <a href="#outcomes" class="btn btn-secondary px-8 py-4 rounded-full text-sm font-medium">View Outcomes</a>
-        </div>
-    </section>
-
-    <!-- Outcomes Section -->
-    <section id="outcomes" class="workflow-section">
-        <div class="section-header">
-            <h2>Business Outcomes</h2>
-            <p>We don't implement tools. We engineer systemic capacities that generate measurable freedom.</p>
-        </div>
-        
-        <div class="workflow-grid">
-            <div class="workflow-card">
-                <div class="text-2xl mb-4">📈</div>
-                <h3>Autonomous Organic Growth Engine</h3>
-                <p>Full-cycle market authority generation. From keyword conquest to conversion, without a single manual content brief.</p>
-                <div class="mt-6 text-xs font-bold text-black uppercase tracking-tight">Outcome: Market Dominance without Manual Effort</div>
-            </div>
-
-            <div class="workflow-card">
-                <div class="text-2xl mb-4">🌐</div>
-                <h3>Supply Chain Surveillance</h3>
-                <p>Zero-latency oversight of global assets. Predictive bottleneck detection that solves problems before they reach your desk.</p>
-                <div class="mt-6 text-xs font-bold text-black uppercase tracking-tight">Outcome: Zero-Latency Oversight</div>
-            </div>
-
-            <div class="workflow-card">
-                <div class="text-2xl mb-4">⚡</div>
-                <h3>Executive Intelligence Layer</h3>
-                <p>A cognitive buffer that filters noise, synthesizes critical data, and prepares decision-matrices for the CEO.</p>
-                <div class="mt-6 text-xs font-bold text-black uppercase tracking-tight">Outcome: 100% Signal, 0% Noise</div>
+    <<sectionsection class="relative pt-32 pb-20 overflow-hidden hero-gradient">
+        <<divdiv class="max-w-5xl mx-auto px-6 text-center">
+            <<spanspan class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold uppercase tracking-wider mb-6">
+                v3.3: The Irreplaceable Era
+            </span>
+            <<hh1 class="text-5xl md:text-7xl font-bold tracking-tight text-black mb-8 leading-tight">
+                Stop managing infrastructure.<<brbr>
+                <<spanspan class="text-blue-600">Start owning growth.</span>
+            </h1>
+            <<pp class="text-xl md:text-2xl text-space-grey max-w-3xl mx-auto mb-12 leading-relaxed">
+                We don't just provide tools. We become your <<strongstrong class="text-black">Sócio Tecnológico</strong>—the invisible layer that secures your ROI and compounds your equity while you recover your time.
+            </p>
+            <<divdiv class="flex flex-col sm:flex-row justify-center gap-4">
+                <<aa href="#growth" class="premium-blue-gradient text-white px-8 py-4 rounded-full text-lg font-medium hover:opacity-90 transition-all shadow-lg shadow-blue-200">
+                    Scale Your Revenue
+                </a>
+                <<aa href="#contact" class="bg-white text-black border border-gray-200 px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-50 transition-all">
+                    Book Executive Audit
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Case Study Section -->
-    <section id="case-study" class="case-study">
-        <div class="case-study-container">
-            <div class="case-study-content">
-                <div class="text-sm font-bold text-gray-400 uppercase mb-2">Field Report 01</div>
-                <h2>How weminds recovered 15h/week for a CEO</h2>
-                <p>By deploying a tripartite autonomous layer across Lead Gen, Client Reporting, and Internal Ops, we removed the CEO from 80% of recurring approvals.</p>
-                <div class="flex items-center gap-4 text-sm font-semibold">
-                    <span class="text-white">Result:</span>
-                    <span class="text-gray-400">Reduction in operational noise by 65% within 30 days.</span>
+    <!-- Strategic Pillars -->
+    <<sectionsection class="py-24 bg-white">
+        <<divdiv class="max-w-7xl mx-auto px-6">
+            <<divdiv class="text-center mb-20">
+                <<hh2 class="text-3xl md:text-5xl font-bold tracking-tight text-black mb-4">The Engines of Dominance</h2>
+                <<pp class="text-space-grey text-lg max-w-2xl mx-auto">Three specialized systems designed to remove the CEO from the bottleneck.</p>
+            </div>
+
+            <<divdiv class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Growth Engine -->
+                <<divdiv id="growth" class="group p-8 rounded-3xl bg-space-grey hover-lift border border-transparent hover:border-blue-100 transition-all">
+                    <<divdiv class="w-12 h-12 premium-blue-gradient rounded-xl mb-6 flex items-center justify-center shadow-inner">
+                        <<svgsvg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><<pathpath stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <<hh3 class="text-2xl font-bold text-black mb-3">The Growth Engine</h3>
+                    <<pp class="text-blue-600 font-semibold mb-4">Sales on Autopilot</p>
+                    <<pp class="text-space-grey mb-8 leading-relaxed">
+                        Stop chasing leads. Our agentic prospecting system discovers high-value contacts, executes personalized outreach, and manages follow-ups until they hit your calendar.
+                    </p>
+                    <<divdiv class="p-4 rounded-2xl glass mb-8">
+                        <<pp class="text-sm font-medium text-black italic">"Wake up to a calendar full of qualified meetings, not a list of leads to call."</p>
+                    </div>
+                    <<ulul class="space-y-3 text-sm text-gray-600 mb-8">
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Agentic Prospecting</li>
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Contact Discovery</li>
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Appointment Setting</li>
+                    </ul>
+                </div>
+
+                <!-- Authority Engine -->
+                <<divdiv id="authority" class="group p-8 rounded-3xl bg-space-grey hover-lift border border-transparent hover:border-blue-100 transition-all">
+                    <<divdiv class="w-12 h-12 premium-blue-gradient rounded-xl mb-6 flex items-center justify-center shadow-inner">
+                        <<svgsvg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><<pathpath stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 12h6m-10 4h6"></path></svg>
+                    </div>
+                    <<hh3 class="text-2xl font-bold text-black mb-3">The Authority Engine</h3>
+                    <<pp class="text-blue-600 font-semibold mb-4">Market Dominance</p>
+                    <<pp class="text-space-grey mb-8 leading-relaxed">
+                        Convert technical expertise into digital authority. Elite content production for LinkedIn and Blogs that positions you as the recognized reference in your field.
+                    </p>
+                    <<divdiv class="p-4 rounded-2xl glass mb-8">
+                        <<pp class="text-sm font-medium text-black italic">"Be the recognized reference without spending a minute writing posts."</p>
+                    </div>
+                    <<ulul class="space-y-3 text-sm text-gray-600 mb-8">
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Technical Extraction</li>
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> LinkedIn Dominance</li>
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Perceived Value Lift</li>
+                    </ul>
+                </div>
+
+                <!-- Efficiency Engine -->
+                <<divdiv id="efficiency" class="group p-8 rounded-3xl bg-space-grey hover-lift border border-transparent hover:border-blue-100 transition-all">
+                    <<divdiv class="w-12 h-12 premium-blue-gradient rounded-xl mb-6 flex items-center justify-center shadow-inner">
+                        <<svgsvg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><<pathpath stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.031A9.98 9.98 0 0012 2a9.98 9.98 0 00-7.618 3.969L3 6l2 2 2-2 2 2 2-2 2 2 2-2z"></path></svg>
+                    </div>
+                    <<hh3 class="text-2xl font-bold text-black mb-3">The Efficiency Engine</h3>
+                    <<pp class="text-blue-600 font-semibold mb-4">Peace of Mind</p>
+                    <<pp class="text-space-grey mb-8 leading-relaxed">
+                        An invisible layer of technical QA, KPI surveillance, and executive reporting. We eliminate the errors so you can stop firefighting and start governing.
+                    </p>
+                    <<divdiv class="p-4 rounded-2xl glass mb-8">
+                        <<pp class="text-sm font-medium text-black italic">"Stop firefighting and start governing your operation."</p>
+                    </div>
+                    <<ulul class="space-y-3 text-sm text-gray-600 mb-8">
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Technical QA layer</li>
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> KPI Surveillance</li>
+                        <<lili class="flex items-center"><<svgsvg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><<pathpath fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Executive Reporting</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- The Human Hub -->
+    <<sectionsection class="py-24 bg-space-grey">
+        <<divdiv class="max-w-7xl mx-auto px-6">
+            <<divdiv class="flex flex-col md:flex-row items-center gap-16">
+                <<divdiv class="md:w-1/2">
+                    <<hh2 class="text-4xl font-bold text-black mb-6 tracking-tight">Your Technological Partnership</h2>
+                    <<pp class="text-lg text-space-grey mb-8 leading-relaxed">
+                        Software doesn't grow businesses; systems managed by experts do. You don't get a dashboard—you get a dedicated team acting as your internal tech arm.
+                    </p>
+                    <<divdiv class="space-y-6">
+                        <<divdiv class="flex items-start gap-4">
+                            <<divdiv class="w-6 h-6 rounded-full premium-blue-gradient mt-1 shrink-0"></div>
+                            <<pp class="text-gray-700"><<strongstrong class="text-black">Equity Focus:</strong> We build assets that increase the valuation of your company.</p>
+                        </div>
+                        <<divdiv class="flex items-start gap-4">
+                            <<divdiv class="w-6 h-6 rounded-full premium-blue-gradient mt-1 shrink-0"></div>
+                            <<pp class="text-gray-700"><<strongstrong class="text-black">Hours Recovered:</strong> Our primary KPI is how many hours you get back in your week.</p>
+                        </div>
+                        <<divdiv class="flex items-start gap-4">
+                            <<divdiv class="w-6 h-6 rounded-full premium-blue-gradient mt-1 shrink-0"></div>
+                            <<pp class="text-gray-700"><<strongstrong class="text-black">Indispensable Ops:</strong> We make the operation run so smoothly that it becomes a competitive advantage.</p>
+                        </div>
+                    </div>
+                </div>
+                <<divdiv class="md:w-1/2 grid grid-cols-3 gap-4">
+                    <!-- Memoji Hub Simulation -->
+                    <<divdiv class="text-center p-6 glass rounded-3xl hover-lift">
+                        <<divdiv class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden border-4 border-white shadow-md">
+                            <<imgimg src="https://api.dicebear.com/7.x/avataaars/svg?seed=Daniel" alt="Daniel" class="w-full h-full object-cover">
+                        </div>
+                        <<pp class="font-bold text-black">Daniel</p>
+                        <<pp class="text-xs text-space-grey">Systems Arch</p>
+                    </div>
+                    <<divdiv class="text-center p-6 glass rounded-3xl hover-lift">
+                        <<divdiv class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden border-4 border-white shadow-md">
+                            <<imgimg src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ana" alt="Ana" class="w-full h-full object-cover">
+                        </div>
+                        <<pp class="font-bold text-black">Ana</p>
+                        <<pp class="text-xs text-space-grey">Growth Lead</p>
+                    </div>
+                    <<divdiv class="text-center p-6 glass rounded-3xl hover-lift">
+                        <<divdiv class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden border-4 border-white shadow-md">
+                            <<imgimg src="https://api.dicebear.com/7.x/avataaars/svg?seed=Henrique" alt="Henrique" class="w-full h-full object-cover">
+                        </div>
+                        <<pp class="font-bold text-black">Henrique</p>
+                        <<pp class="text-xs text-space-grey">Ops Expert</p>
+                    </div>
                 </div>
             </div>
-            <div class="bg-white p-8 rounded-2xl shadow-inner text-center min-w-[200px]">
-                <div class="text-6xl font-bold text-black mb-2">15h</div>
-                <div class="text-gray-400 text-sm uppercase tracking-widest">Recovered Weekly</div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <<sectionsection id="contact" class="py-24 bg-white">
+        <<divdiv class="max-w-4xl mx-auto px-6 text-center">
+            <<divdiv class="p-12 rounded-3xl premium-blue-gradient text-white shadow-2xl shadow-blue-300">
+                <<hh2 class="text-3xl md:text-5xl font-bold mb-6 tracking-tight">Ready to stop suffocating?</h2>
+                <<pp class="text-blue-100 text-lg mb-10 max-w-xl mx-auto">
+                    We only take on a limited number of partners to ensure the quality of our engines. Secure your spot for a growth audit.
+                </p>
+                <<aa href="mailto:partners@weminds.ai" class="bg-white text-blue-600 px-10 py-4 rounded-full text-lg font-bold hover:bg-blue-50 transition-all inline-block">
+                    Apply for Partnership
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- The Concierge Hub -->
-    <section class="hub-section">
-        <div class="section-header">
-            <h2>The Concierge Hub</h2>
-            <p>Single point of contact. Specialist execution.</p>
-        </div>
-        <div class="hub-members">
-            <div class="member">
-                <div class="memoji-circle">👨‍💻</div>
-                <span class="member-name">Daniel</span>
-                <span class="member-role">Architecture</span>
-            </div>
-            <div class="member">
-                <div class="memoji-circle">👩‍💼</div>
-                <span class="member-name">Ana</span>
-                <span class="member-role">Operations</span>
-            </div>
-            <div class="member">
-                <div class="memoji-circle">👨‍💼</div>
-                <span class="member-name">Henrique</span>
-                <span class="member-role">Strategy</span>
+    <!-- Footer -->
+    <<footerfooter class="py-12 border-t border-gray-100 bg-white">
+        <<divdiv class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <<divdiv class="text-xl font-bold tracking-tight text-black">weminds</div>
+            <<pp class="text-sm text-space-grey">&copy; 2026 weminds. All rights reserved. Design v3.3</p>
+            <<divdiv class="flex space-x-6 text-sm text-space-grey">
+                <<aa href="#" class="hover:text-black transition-colors">LinkedIn</a>
+                <<aa href="#" class="hover:text-black transition-colors">Privacy</a>
             </div>
         </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing">
-        <div class="section-header">
-            <h2>Investment Tiers</h2>
-            <p>Scalable infrastructure designed for high-growth operational needs.</p>
-        </div>
-        <div class="pricing-grid">
-            <div class="price-card">
-                <h3>Core</h3>
-                <div class="price-value">$2.5k<span class="text-sm text-gray-400 font-normal">/mo</span></div>
-                <ul class="price-features">
-                    <li>Single outcome deployment</li>
-                    <li>The Hub Coordination</li>
-                    <li>Basic KPI Monitoring</li>
-                    <li>Telegram/WhatsApp Delivery</li>
-                </ul>
-                <a href="#onboarding" class="btn btn-secondary text-center">Get Started</a>
-            </div>
-            <div class="price-card featured">
-                <div class="featured-tag">Recommended</div>
-                <h3>Growth</h3>
-                <div class="price-value">$3.5k<span class="text-sm text-gray-400 font-normal">/mo</span></div>
-                <ul class="price-features">
-                    <li>3 Advanced Agentic Workflows</li>
-                    <li>Full Hub Access (Ana & Henrique)</li>
-                    <li>Priority Technical QA</li>
-                    <li>Monthly Strategy Sync</li>
-                </ul>
-                <a href="#onboarding" class="btn btn-primary text-center">Scale Now</a>
-            </div>
-            <div class="price-card">
-                <h3>Enterprise</h3>
-                <div class="price-value">Custom</div>
-                <ul class="price-features">
-                    <li>Unlimited Custom Workflows</li>
-                    <li>Dedicated Infrastructure</li>
-                    <li>Full-Scale Digital Workforce</li>
-                    <li>Direct Strategic Consulting</li>
-                </ul>
-                <a href="#onboarding" class="btn btn-secondary text-center">Contact Us</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Onboarding Section -->
-    <section id="onboarding" class="contact-section">
-        <div class="section-header">
-            <h2>Start Onboarding</h2>
-            <p>We only accept 2 new partners per quarter to ensure high-end delivery.</p>
-        </div>
-        <form class="contact-form">
-            <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" placeholder="John Doe">
-            </div>
-            <div class="form-group">
-                <label>Business Email</label>
-                <input type="email" placeholder="john@company.com">
-            </div>
-            <div class="form-group">
-                <label>Current Monthly Revenue</label>
-                <input type="text" placeholder="e.g. €50k - €100k">
-            </div>
-            <div class="form-group">
-                <label>Biggest Operational Bottleneck</label>
-                <textarea rows="4" placeholder="Tell us what you would do if you had 15 extra hours a week..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="cursor:pointer">Request Access</button>
-        </form>
-    </section>
-
-    <footer>
-        &copy; 2026 weminds. Infrastructure for Autonomous Operations.
     </footer>
 
 </body>
