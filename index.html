@@ -1,65 +1,50 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeMinds — Sistemas de crescimento para donos de empresa</title>
-    <meta name="description" content="Motores de autoridade, receita e gestão que tiram o dono da empresa do gargalo. WeContent. WeLeads. WeAgent.">
-    <meta property="og:title" content="WeMinds — Sistemas de crescimento para donos de empresa">
-    <meta property="og:description" content="Motores de autoridade, receita e gestão que tiram o dono da empresa do gargalo.">
+    <title>WeMinds — Growth Systems That Run Without You</title>
+    <meta name="description" content="Three growth engines — authority, revenue, and operations — installed into your business so you can stop being the bottleneck.">
+    <meta property="og:title" content="WeMinds — Growth Systems That Run Without You">
+    <meta property="og:description" content="Three growth engines installed into your business. Authority. Revenue. Operations. No dashboards. No portals. Just results.">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* ==========================================
+           RESET & CUSTOM PROPERTIES
+           ========================================== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg: #FAFAF7;
-            --surface: #FFFFFF;
-            --text: #1C1917;
-            --text-secondary: #57534E;
-            --text-muted: #A8A29E;
-            --accent: #047857;
-            --accent-hover: #065F46;
-            --border: #E7E5E4;
+            --white: #FFFFFF;
+            --gray-bg: #F5F5F7;
+            --text: #1D1D1F;
+            --text-secondary: #86868B;
+            --text-tertiary: #AEAEB2;
+            --accent: #E4552D;
+            --accent-hover: #C84425;
+            --accent-light: rgba(228, 85, 45, 0.08);
+            --border: #D2D2D7;
+            --dark: #1D1D1F;
+            --dark-surface: #2C2C2E;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'DM Sans', system-ui, sans-serif;
-            background-color: var(--bg);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
             color: var(--text);
-            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
         }
 
-        h1, h2, h3 {
-            font-family: 'DM Serif Display', Georgia, serif;
-            font-weight: 400;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-        }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        /* Container */
         .container {
             max-width: 1080px;
             margin: 0 auto;
@@ -67,19 +52,22 @@
         }
 
         @media (min-width: 768px) {
-            .container {
-                padding: 0 48px;
-            }
+            .container { padding: 0 40px; }
         }
 
-        /* ——— NAV ——— */
+        /* ==========================================
+           NAV
+           ========================================== */
         nav {
-            padding: 20px 0;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
+            position: fixed;
             top: 0;
-            background-color: var(--bg);
-            z-index: 10;
+            width: 100%;
+            z-index: 100;
+            padding: 16px 0;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
         }
 
         nav .container {
@@ -89,232 +77,354 @@
         }
 
         .logo {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 20px;
+            font-weight: 800;
             letter-spacing: -0.04em;
+            color: var(--text);
         }
 
-        .logo span {
-            color: var(--accent);
-        }
+        .logo span { color: var(--accent); }
 
         .nav-cta {
             font-size: 14px;
             font-weight: 600;
-            color: var(--accent);
-            border: 1.5px solid var(--accent);
-            padding: 8px 20px;
-            border-radius: 6px;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            color: var(--white);
+            background: var(--accent);
+            padding: 10px 22px;
+            border-radius: 980px;
+            transition: background 0.2s ease;
         }
 
-        .nav-cta:hover {
-            background-color: var(--accent);
-            color: #fff;
+        .nav-cta:hover { background: var(--accent-hover); }
+
+        /* ==========================================
+           SECTION UTILITIES
+           ========================================== */
+        .section-white { background: var(--white); }
+        .section-gray { background: var(--gray-bg); }
+
+        .section-dark {
+            background: var(--dark);
+            color: var(--white);
         }
 
-        /* ——— HERO ——— */
-        .hero {
-            padding: 72px 0 64px;
-            border-bottom: 1px solid var(--border);
-        }
+        .section-dark .text-secondary { color: rgba(255,255,255,0.56); }
 
-        @media (min-width: 768px) {
-            .hero {
-                padding: 100px 0 80px;
-            }
-        }
-
-        .hero h1 {
-            font-size: clamp(32px, 5.5vw, 60px);
-            max-width: 680px;
-            margin-bottom: 24px;
-        }
-
-        .hero-sub {
-            font-size: 18px;
-            color: var(--text-secondary);
-            max-width: 520px;
-            margin-bottom: 40px;
-            line-height: 1.7;
-        }
-
-        .cta-primary {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #fff;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-            padding: 14px 32px;
-            border-radius: 6px;
-            transition: background-color 0.2s ease;
-        }
-
-        .cta-primary:hover {
-            background-color: var(--accent-hover);
-        }
-
-        /* ——— SECTIONS ——— */
         section {
-            padding: 72px 0;
-            border-bottom: 1px solid var(--border);
+            padding: 100px 0;
         }
 
         @media (min-width: 768px) {
-            section {
-                padding: 96px 0;
-            }
+            section { padding: 140px 0; }
         }
 
-        .section-label {
-            font-family: 'DM Sans', sans-serif;
+        .overline {
             font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
+            font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--text-muted);
+            color: var(--accent);
             margin-bottom: 16px;
         }
 
-        section h2 {
-            font-size: clamp(26px, 4vw, 42px);
-            margin-bottom: 16px;
-            max-width: 580px;
+        h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
         }
 
-        .section-intro {
-            font-size: 17px;
-            color: var(--text-secondary);
-            max-width: 540px;
-            line-height: 1.7;
+        h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
         }
 
-        /* ——— PROBLEMA ——— */
-        .problems-grid {
-            margin-top: 48px;
-        }
-
-        .problem-item {
-            padding: 28px 0;
-            border-top: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: 40px 1fr;
-            gap: 16px;
-            align-items: start;
-        }
-
-        .problem-number {
-            font-family: 'DM Serif Display', serif;
-            font-size: 28px;
-            color: var(--border);
+        h3 {
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
             line-height: 1.2;
         }
 
-        .problem-item h3 {
-            font-size: 19px;
-            margin-bottom: 6px;
-        }
+        .text-secondary { color: var(--text-secondary); }
 
-        .problem-item p {
-            font-size: 15px;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            max-width: 540px;
-        }
+        .accent { color: var(--accent); }
 
-        /* ——— MOTORES ——— */
-        .motors-grid {
-            display: grid;
-            gap: 24px;
-            margin-top: 48px;
+        /* ==========================================
+           HERO
+           ========================================== */
+        .hero {
+            padding: 160px 0 120px;
+            text-align: center;
         }
 
         @media (min-width: 768px) {
-            .motors-grid {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
+            .hero { padding: 200px 0 160px; }
         }
 
-        .motor {
-            padding: 28px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface);
+        .hero h1 {
+            max-width: 800px;
+            margin: 0 auto 24px;
         }
 
-        .motor:hover {
-            border-color: var(--accent);
-            transition: border-color 0.3s ease;
-        }
-
-        .motor-name {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 12px;
-        }
-
-        .motor h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .motor-desc {
-            font-size: 15px;
+        .hero-sub {
+            font-size: clamp(17px, 2vw, 21px);
             color: var(--text-secondary);
-            margin-bottom: 20px;
+            max-width: 560px;
+            margin: 0 auto 48px;
+            line-height: 1.5;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            font-size: 17px;
+            font-weight: 600;
+            padding: 16px 36px;
+            border-radius: 980px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-hover);
+            transform: scale(1.02);
+        }
+
+        .hero-note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        /* ==========================================
+           PROOF STRIP
+           ========================================== */
+        .proof-strip {
+            padding: 56px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .proof-grid { grid-template-columns: repeat(4, 1fr); gap: 0; }
+        }
+
+        .proof-item { padding: 0 24px; }
+
+        @media (min-width: 768px) {
+            .proof-item + .proof-item { border-left: 1px solid var(--border); }
+        }
+
+        .proof-item strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .proof-item span {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================
+           PROBLEM
+           ========================================== */
+        .problem-list {
+            margin-top: 56px;
+            display: grid;
+            gap: 0;
+        }
+
+        .problem-item {
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .problem-num {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-light);
+            border-radius: 8px;
+        }
+
+        .problem-item h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .problem-item p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 540px;
+        }
+
+        /* ==========================================
+           BRIDGE
+           ========================================== */
+        .bridge {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .bridge { padding: 140px 0; }
+        }
+
+        .bridge h2 {
+            max-width: 680px;
+            margin: 0 auto 24px;
+        }
+
+        .bridge p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin: 0 auto;
             line-height: 1.6;
         }
 
-        .motor ul {
+        /* ==========================================
+           ENGINES
+           ========================================== */
+        .engines-intro {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .engines-intro p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 16px auto 0;
+            line-height: 1.6;
+        }
+
+        .engines-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .engines-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .engine-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .engine-card:hover {
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+            transform: translateY(-4px);
+        }
+
+        .engine-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .engine-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .engine-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .engine-list {
             list-style: none;
         }
 
-        .motor ul li {
+        .engine-list li {
             font-size: 14px;
             color: var(--text-secondary);
-            padding: 8px 0;
+            padding: 10px 0;
             border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            align-items: center;
         }
 
-        /* ——— PROCESSO ——— */
+        .engine-list li::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* ==========================================
+           PROCESS
+           ========================================== */
         .process-grid {
-            margin-top: 48px;
-            counter-reset: step;
+            margin-top: 64px;
+            display: grid;
+            gap: 0;
         }
 
         .process-step {
-            padding: 28px 0;
+            padding: 36px 0;
             border-top: 1px solid var(--border);
-            counter-increment: step;
         }
 
         @media (min-width: 768px) {
             .process-step {
                 display: grid;
-                grid-template-columns: 180px 1fr;
-                gap: 40px;
+                grid-template-columns: 200px 1fr;
+                gap: 48px;
             }
         }
 
-        .step-label {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent);
-            margin-bottom: 12px;
+        .step-num {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gray-bg);
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 8px;
         }
 
-        .step-label::before {
-            content: counter(step, decimal-leading-zero) " — ";
-            color: var(--text-muted);
+        @media (min-width: 768px) {
+            .step-num { margin-bottom: 0; }
         }
 
         .process-step h3 {
@@ -325,98 +435,210 @@
         .process-step p {
             font-size: 15px;
             color: var(--text-secondary);
-            line-height: 1.65;
-            max-width: 460px;
+            line-height: 1.6;
+            max-width: 440px;
         }
 
-        /* ——— PARA QUEM ——— */
-        .for-who-list {
-            margin-top: 40px;
+        /* ==========================================
+           RESULTS
+           ========================================== */
+        .results-grid {
+            margin-top: 64px;
             display: grid;
             gap: 20px;
         }
 
-        .for-who-item {
-            font-size: 16px;
+        @media (min-width: 768px) {
+            .results-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .result-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .result-card:hover {
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+            transform: translateY(-4px);
+        }
+
+        .result-metric {
+            padding: 40px 32px;
+            background: var(--gray-bg);
+            text-align: center;
+        }
+
+        .result-metric .number {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .result-metric .label {
+            font-size: 14px;
             color: var(--text-secondary);
-            padding-left: 20px;
-            position: relative;
-            line-height: 1.65;
-            max-width: 600px;
+            margin-top: 8px;
         }
 
-        .for-who-item::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 10px;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--accent);
+        .result-body {
+            padding: 28px 32px;
         }
 
-        /* ——— CTA ——— */
-        .cta-section {
-            padding: 96px 0 80px;
-            border-bottom: none;
+        .result-body h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .result-body p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .result-engines {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .result-engines span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* ==========================================
+           TEAM
+           ========================================== */
+        .team-grid {
+            margin-top: 64px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            justify-items: center;
         }
 
         @media (min-width: 768px) {
-            .cta-section {
-                padding: 120px 0 96px;
-            }
+            .team-grid { grid-template-columns: repeat(5, 1fr); gap: 32px; }
         }
 
-        .cta-section h2 {
-            font-size: clamp(28px, 4.5vw, 48px);
-            margin-bottom: 16px;
+        .team-member { text-align: center; }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .team-member h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .team-member p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================
+           CTA FINAL
+           ========================================== */
+        .cta-final {
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            color: var(--white);
             max-width: 600px;
+            margin: 0 auto 16px;
         }
 
-        .cta-section .section-intro {
-            margin-bottom: 40px;
+        .cta-final .sub {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.56);
+            max-width: 480px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .cta-final .hero-cta {
+            font-size: 17px;
+            padding: 18px 44px;
         }
 
         .cta-tiers {
-            margin-top: 32px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border);
-            max-width: 480px;
-        }
-
-        .cta-tiers p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .tier-list {
-            display: grid;
-            gap: 8px;
-        }
-
-        .tier-item {
-            font-size: 15px;
-            color: var(--text-secondary);
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
-            gap: 12px;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
         }
 
-        .tier-item strong {
-            color: var(--text);
-            font-weight: 600;
-            min-width: 80px;
+        .cta-tier strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
         }
 
-        .tier-item span {
-            color: var(--text-muted);
+        .cta-tier span {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
         }
 
-        /* ——— FOOTER ——— */
+        .trust-row {
+            margin-top: 48px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.36);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trust-item::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
         footer {
-            padding: 28px 0;
-            border-top: 1px solid var(--border);
+            background: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 32px 0;
         }
 
         footer .container {
@@ -424,199 +646,370 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 16px;
         }
+
+        footer .logo span { color: var(--accent); }
+        footer .logo { color: rgba(255, 255, 255, 0.5); }
 
         footer p {
             font-size: 13px;
-            color: var(--text-muted);
+            color: rgba(255, 255, 255, 0.24);
+        }
+
+        /* ==========================================
+           ANIMATIONS (Apple-style: subtle, smooth)
+           ========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Nav -->
+    <!-- ========== NAV ========== -->
     <nav>
         <div class="container">
-            <a href="/" class="logo">weminds<span>.</span></a>
-            <a href="#conversar" class="nav-cta">Falar com a gente</a>
+            <a href="/" class="logo">we<span>minds</span></a>
+            <a href="#talk" class="nav-cta">Book a Call</a>
         </div>
     </nav>
 
-    <!-- Hero -->
-    <header class="hero">
-        <div class="container">
-            <h1>Sistemas que tiram o dono da empresa do gargalo.</h1>
-            <p class="hero-sub">Motores de autoridade, receita e gestão que funcionam enquanto você foca no que importa. Sem portal, sem dashboard, sem reunião de status.</p>
-            <a href="#conversar" class="cta-primary">Agendar uma conversa</a>
-        </div>
-    </header>
-
     <main>
 
-        <!-- O Problema -->
-        <section>
+        <!-- ========== HERO ========== -->
+        <section class="hero section-white">
             <div class="container">
-                <div class="section-label">O problema</div>
-                <h2>Sua empresa cresce, mas depende cada vez mais de você.</h2>
-                <div class="problems-grid">
-                    <div class="problem-item">
-                        <div class="problem-number">1</div>
+                <h1 class="reveal">Your business should <span class="accent">grow</span> without you in every room.</h1>
+                <p class="hero-sub reveal">Three growth engines — authority, revenue, and operations — installed into your business. No dashboards. No portals. Just results delivered where you already are.</p>
+                <a href="#talk" class="hero-cta reveal">Book a Growth Diagnostic</a>
+                <p class="hero-note reveal">30-minute call. No pitch deck. We'll tell you if it's not a fit.</p>
+            </div>
+        </section>
+
+        <!-- ========== PROOF STRIP ========== -->
+        <div class="proof-strip section-white">
+            <div class="container">
+                <div class="proof-grid">
+                    <div class="proof-item">
+                        <strong>Manual First</strong>
+                        <span>We validate before we automate</span>
+                    </div>
+                    <div class="proof-item">
+                        <strong>Zero Dashboards</strong>
+                        <span>Your interface is WhatsApp</span>
+                    </div>
+                    <div class="proof-item">
+                        <strong>You Own It</strong>
+                        <span>The system stays when we leave</span>
+                    </div>
+                    <div class="proof-item">
+                        <strong>Month-to-Month</strong>
+                        <span>We earn your business every 30 days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PROBLEM ========== -->
+        <section class="section-gray">
+            <div class="container">
+                <div class="overline reveal">The Problem</div>
+                <h2 class="reveal">Sound familiar?</h2>
+                <div class="problem-list">
+                    <div class="problem-item reveal">
+                        <div class="problem-num">1</div>
                         <div>
-                            <h3>Você virou o gargalo</h3>
-                            <p>Vendas, marketing, operação, atendimento. Tudo passa por você. Cada hora apagando incêndio é uma hora que não está construindo.</p>
+                            <h3>You are the bottleneck</h3>
+                            <p>Sales, marketing, operations, client fires. Everything flows through you. Every hour you spend firefighting is an hour you're not building.</p>
                         </div>
                     </div>
-                    <div class="problem-item">
-                        <div class="problem-number">2</div>
+                    <div class="problem-item reveal">
+                        <div class="problem-num">2</div>
                         <div>
-                            <h3>Agências entregam relatório, não resultado</h3>
-                            <p>Você paga caro por dashboards bonitos e reuniões semanais. Mas o faturamento não muda. O problema não é falta de dados — é falta de execução.</p>
+                            <h3>Agencies deliver reports, not results</h3>
+                            <p>You've paid $5K/month for dashboards and weekly status calls. Revenue didn't move. The problem was never data — it was execution.</p>
                         </div>
                     </div>
-                    <div class="problem-item">
-                        <div class="problem-number">3</div>
+                    <div class="problem-item reveal">
+                        <div class="problem-num">3</div>
                         <div>
-                            <h3>Ferramentas demais, sistema nenhum</h3>
-                            <p>CRM, automação, IA, chatbot, funil. Você tem 12 logins e nenhum processo que funciona sozinho. Sobra ferramenta, falta integração.</p>
+                            <h3>Twelve tools, zero system</h3>
+                            <p>CRM, automation, AI chatbot, project management, email tool. Twelve logins and nothing runs without you pushing buttons.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Os Motores -->
-        <section>
+        <!-- ========== BRIDGE ========== -->
+        <section class="bridge section-white">
             <div class="container">
-                <div class="section-label">A solução</div>
-                <h2>Três motores que rodam sem você.</h2>
-                <p class="section-intro">Cada motor resolve um problema crítico. Começamos no manual, validamos, e só depois automatizamos o que provou funcionar.</p>
-                <div class="motors-grid">
-                    <div class="motor">
-                        <div class="motor-name">WeContent</div>
-                        <h3>Motor de Autoridade</h3>
-                        <p class="motor-desc">Seu conhecimento vira conteúdo que posiciona você como referência do setor.</p>
-                        <ul>
-                            <li>Blog otimizado para buscas e IAs</li>
-                            <li>Presença estratégica no LinkedIn</li>
-                            <li>Conteúdo que vende sem parecer venda</li>
-                            <li>Otimização para respostas de IA</li>
+                <h2 class="reveal">The problem isn't effort.<br>It's <span class="accent">architecture.</span></h2>
+                <p class="reveal">You don't need more tools or more people. You need a system — three engines that generate authority, fill your pipeline, and manage your team without you being in every conversation.</p>
+            </div>
+        </section>
+
+        <!-- ========== THREE ENGINES ========== -->
+        <section class="section-gray">
+            <div class="container">
+                <div class="engines-intro reveal">
+                    <div class="overline">The System</div>
+                    <h2>Three engines.<br>One growth system.</h2>
+                    <p>Each engine solves a critical bottleneck. Together, they free you to be the CEO — not the operator.</p>
+                </div>
+                <div class="engines-grid">
+                    <div class="engine-card reveal">
+                        <div class="engine-tag">WeContent</div>
+                        <h3>Authority Engine</h3>
+                        <p class="engine-desc">Turn what you already know into the content that makes you the obvious choice in your market.</p>
+                        <ul class="engine-list">
+                            <li>You talk for 30 min, we produce a month of content</li>
+                            <li>Blog optimized for Google and AI search</li>
+                            <li>LinkedIn strategy that drives inbound</li>
+                            <li>Your voice, your expertise — never generic</li>
                         </ul>
                     </div>
-                    <div class="motor">
-                        <div class="motor-name">WeLeads</div>
-                        <h3>Motor de Receita</h3>
-                        <p class="motor-desc">Prospecção inteligente que lota sua agenda com reuniões qualificadas.</p>
-                        <ul>
-                            <li>Filtros precisos do seu cliente ideal</li>
-                            <li>Abordagens hiper-personalizadas</li>
-                            <li>Agenda cheia de reuniões que convertem</li>
-                            <li>Sem spam — só conversas relevantes</li>
+                    <div class="engine-card reveal">
+                        <div class="engine-tag">WeLeads</div>
+                        <h3>Revenue Engine</h3>
+                        <p class="engine-desc">Qualified meetings on your calendar every week, without you lifting a finger.</p>
+                        <ul class="engine-list">
+                            <li>Surgical ICP targeting — not spray-and-pray</li>
+                            <li>Hyper-personalized outreach at scale</li>
+                            <li>6-8 qualified meetings per month</li>
+                            <li>Your pipeline stops depending on referrals</li>
                         </ul>
                     </div>
-                    <div class="motor">
-                        <div class="motor-name">WeAgent</div>
-                        <h3>Motor de Gestão</h3>
-                        <p class="motor-desc">Seu assistente no WhatsApp que executa, organiza e cobra por você.</p>
-                        <ul>
-                            <li>Gestão de tarefas via mensagem</li>
-                            <li>Relatórios sem abrir software</li>
-                            <li>Você manda, o agente executa</li>
-                            <li>Integra com suas ferramentas atuais</li>
+                    <div class="engine-card reveal">
+                        <div class="engine-tag">WeAgent</div>
+                        <h3>Operations Engine</h3>
+                        <p class="engine-desc">Your AI chief of staff lives in WhatsApp. Delegate, track, and get reports via chat.</p>
+                        <ul class="engine-list">
+                            <li>Assign tasks with a voice note</li>
+                            <li>Automatic follow-ups with your team</li>
+                            <li>"How did sales do this week?" — instant answer</li>
+                            <li>Works where your team already works</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Como Funciona -->
-        <section>
+        <!-- ========== PROCESS ========== -->
+        <section class="section-white">
             <div class="container">
-                <div class="section-label">Processo</div>
-                <h2>Primeiro na mão. Depois no automático.</h2>
-                <p class="section-intro">Não vendemos software. Montamos o sistema certo para o seu negócio, validando cada etapa antes de automatizar.</p>
+                <div class="overline reveal">How It Works</div>
+                <h2 class="reveal">Manual first.<br>Automated second.</h2>
                 <div class="process-grid">
-                    <div class="process-step">
-                        <div class="step-label">Diagnóstico</div>
+                    <div class="process-step reveal">
+                        <div class="step-num">01</div>
                         <div>
-                            <h3>Entender o seu negócio</h3>
-                            <p>Uma conversa direta sobre onde você está, onde quer chegar, e o que está travando. Sem formulário de 47 perguntas.</p>
+                            <h3>Discovery</h3>
+                            <p>A 30-minute conversation about your business, your bottlenecks, and where the biggest leverage is. No 47-question intake form.</p>
                         </div>
                     </div>
-                    <div class="process-step">
-                        <div class="step-label">Processo</div>
+                    <div class="process-step reveal">
+                        <div class="step-num">02</div>
                         <div>
-                            <h3>Rodar no manual</h3>
-                            <p>Executamos tudo na mão primeiro. Isso garante que o processo funciona antes de gastar um centavo com automação.</p>
+                            <h3>Manual execution</h3>
+                            <p>We run everything by hand first. Content, outreach, task management — all manual. This proves what actually works before we spend a cent on automation.</p>
                         </div>
                     </div>
-                    <div class="process-step">
-                        <div class="step-label">Automação</div>
+                    <div class="process-step reveal">
+                        <div class="step-num">03</div>
                         <div>
-                            <h3>Automatizar o que provou</h3>
-                            <p>Só automatizamos o que já deu resultado manual. Sem desperdício, sem ferramenta que ninguém vai usar.</p>
+                            <h3>Automate what works</h3>
+                            <p>Only the processes that delivered real results get automated. No wasted tools. No software nobody uses. Just systems that have already proven themselves.</p>
                         </div>
                     </div>
-                    <div class="process-step">
-                        <div class="step-label">Escala</div>
+                    <div class="process-step reveal">
+                        <div class="step-num">04</div>
                         <div>
-                            <h3>Crescer sem depender de você</h3>
-                            <p>O motor roda. Você foca em estratégia, em fechar negócios grandes, ou em tirar férias sem o celular tocar.</p>
+                            <h3>Scale without you</h3>
+                            <p>The engines run. You focus on strategy, close big deals, or take a vacation without your phone buzzing every ten minutes.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Para Quem -->
-        <section>
+        <!-- ========== RESULTS ========== -->
+        <section class="section-gray">
             <div class="container">
-                <div class="section-label">Para quem</div>
-                <h2>Feito para quem já cansou de ser o bombeiro da própria empresa.</h2>
-                <div class="for-who-list">
-                    <div class="for-who-item">Donos de empresas de serviço que cresceram, mas ficaram presos na operação do dia a dia</div>
-                    <div class="for-who-item">Quem já tentou agência, freelancer e software, mas continua gerenciando tudo sozinho</div>
-                    <div class="for-who-item">Empresários que sabem que precisam de marketing e prospecção, mas não têm tempo nem equipe para executar</div>
-                    <div class="for-who-item">Quem quer usar IA e automação de verdade — não só como buzzword em proposta comercial</div>
+                <div class="engines-intro reveal">
+                    <div class="overline">What This Looks Like</div>
+                    <h2>Real scenarios.<br>Real transformation.</h2>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card reveal">
+                        <div class="result-metric">
+                            <div class="number">+50%</div>
+                            <div class="label">revenue in 8 months</div>
+                        </div>
+                        <div class="result-body">
+                            <h3>Management Consulting</h3>
+                            <p>A $2.4M consulting firm stuck on referrals. WeMinds built an authority engine and outbound pipeline. The founder now gets 6-8 qualified meetings per month he didn't source — and leaves the office by 5:30.</p>
+                            <div class="result-engines">
+                                <span>WeContent</span>
+                                <span>WeLeads</span>
+                                <span>WeAgent</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-card reveal">
+                        <div class="result-metric">
+                            <div class="number">7x</div>
+                            <div class="label">outbound meetings per month</div>
+                        </div>
+                        <div class="result-body">
+                            <h3>Digital Marketing Agency</h3>
+                            <p>A $1.6M agency with zero outbound and feast-or-famine revenue. WeLeads created a predictable pipeline. The founder stopped being the only rainmaker and revenue hit $2.3M.</p>
+                            <div class="result-engines">
+                                <span>WeLeads</span>
+                                <span>WeContent</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-card reveal">
+                        <div class="result-metric">
+                            <div class="number">4x</div>
+                            <div class="label">demos per month (3 → 12)</div>
+                        </div>
+                        <div class="result-body">
+                            <h3>SaaS Founder</h3>
+                            <p>A $900K ARR SaaS where the founder did everything — sales, support, even code at midnight. WeMinds built the pipeline, the content engine, and the ops layer. Churn dropped from 4.5% to 2.8%.</p>
+                            <div class="result-engines">
+                                <span>WeContent</span>
+                                <span>WeLeads</span>
+                                <span>WeAgent</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- CTA -->
-        <section class="cta-section" id="conversar">
+        <!-- ========== TEAM ========== -->
+        <section class="section-white">
             <div class="container">
-                <h2>Vamos conversar sobre o seu negócio.</h2>
-                <p class="section-intro">Sem pitch de vendas. Uma conversa de 30 minutos para entender se faz sentido trabalhar juntos. Se não fizer, a gente te fala.</p>
-                <a href="https://t.me/anschau" class="cta-primary">Chamar no Telegram</a>
-                <div class="cta-tiers">
-                    <p>Cada motor tem três níveis de entrega:</p>
-                    <div class="tier-list">
-                        <div class="tier-item">
-                            <strong>Essencial</strong>
-                            <span>— Parar de ser invisível</span>
+                <div class="engines-intro reveal">
+                    <div class="overline">The People</div>
+                    <h2>Real humans.<br>Not another platform.</h2>
+                    <p>You work with people who understand your business — not a login screen.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member reveal">
+                        <div class="team-avatar">
+                            <img src="assets/memoji-daniel.png" alt="Daniel — Your point of contact">
                         </div>
-                        <div class="tier-item">
-                            <strong>Growth</strong>
-                            <span>— Virar referência do setor</span>
-                        </div>
-                        <div class="tier-item">
-                            <strong>Elite</strong>
-                            <span>— Ser a escolha óbvia</span>
-                        </div>
+                        <h3>Daniel</h3>
+                        <p>Your single point of contact</p>
                     </div>
+                    <div class="team-member reveal">
+                        <div class="team-avatar">
+                            <img src="assets/memoji-ana.png" alt="Ana — SEO & Growth">
+                        </div>
+                        <h3>Ana</h3>
+                        <p>SEO & Organic Growth</p>
+                    </div>
+                    <div class="team-member reveal">
+                        <div class="team-avatar">
+                            <img src="assets/memoji-henrique.png" alt="Henrique — Conversion">
+                        </div>
+                        <h3>Henrique</h3>
+                        <p>Conversion Architecture</p>
+                    </div>
+                    <div class="team-member reveal">
+                        <div class="team-avatar">
+                            <img src="assets/memoji-member4.png" alt="Team member">
+                        </div>
+                        <h3>Lucas</h3>
+                        <p>Outbound & Prospecting</p>
+                    </div>
+                    <div class="team-member reveal">
+                        <div class="team-avatar">
+                            <img src="assets/memoji-member5.png" alt="Team member">
+                        </div>
+                        <h3>Mariana</h3>
+                        <p>Content & Authority</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CTA ========== -->
+        <section class="cta-final section-dark" id="talk">
+            <div class="container">
+                <div class="overline reveal">Let's Talk</div>
+                <h2 class="reveal">Your business grew.<br>You got stuck. <span class="accent">Let's fix that.</span></h2>
+                <p class="sub reveal">30-minute conversation. No pitch deck. We'll map out where your biggest bottleneck is — and tell you honestly if WeMinds is the right fit.</p>
+                <a href="https://t.me/anschau" class="hero-cta reveal">Book a Growth Diagnostic</a>
+
+                <div class="cta-tiers reveal">
+                    <div class="cta-tier">
+                        <strong>Essential</strong>
+                        <span>Stop being invisible</span>
+                    </div>
+                    <div class="cta-tier">
+                        <strong>Growth</strong>
+                        <span>Become the obvious choice</span>
+                    </div>
+                    <div class="cta-tier">
+                        <strong>Elite</strong>
+                        <span>Dominate your market</span>
+                    </div>
+                </div>
+
+                <div class="trust-row reveal">
+                    <div class="trust-item">Month-to-month, no lock-in</div>
+                    <div class="trust-item">You own the system</div>
+                    <div class="trust-item">We'll tell you if it's not a fit</div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- ========== FOOTER ========== -->
     <footer>
         <div class="container">
-            <div class="logo">weminds<span>.</span></div>
-            <p>&copy; 2026 WeMinds</p>
+            <div class="logo">we<span>minds</span></div>
+            <p>&copy; 2026 WeMinds. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- ========== JS: Scroll Reveal (Apple-style) ========== -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
 
 </body>
 </html>
